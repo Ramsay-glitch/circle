@@ -1,0 +1,61 @@
+import Link from 'next/link';
+import { Menu, Users, Briefcase, Calendar, Trophy, MessageSquare, MessageCircle, LogOut } from 'lucide-react';
+
+export default function Navbar() {
+  return (
+    <nav className="bg-transparent backdrop-blur-lg bg-white/20 border-b border-white/10">
+      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div className="flex justify-between h-16">
+          <div className="flex-shrink-0 flex items-center">
+            <Link href="/" className="flex items-center space-x-3">
+              <span className="w-8 h-8 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-xl flex items-center justify-center text-white text-sm font-semibold">
+                D
+              </span>
+              <span className="text-xl font-bold text-gray-900 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
+                Discord
+              </span>
+            </Link>
+          </div>
+          <div className="hidden md:flex">
+            <div className="ml-10 flex items-baseline space-x-8">
+              <Link href="/" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+                <Users className="w-5 h-5" />
+                <span className="font-medium">Students</span>
+              </Link>
+              <Link href="/colleges" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+                <Briefcase className="w-5 h-5" />
+                <span className="font-medium">Colleges</span>
+              </Link>
+              <Link href="/projects" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+                <Trophy className="w-5 h-5" />
+                <span className="font-medium">Projects</span>
+              </Link>
+              <Link href="/events" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+                <Calendar className="w-5 h-5" />
+                <span className="font-medium">Events</span>
+              </Link>
+              <Link href="/competitions" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+              <Link href="/messages" className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 px-3 py-2 rounded-md hover:bg-white/10">
+                <MessageCircle className="w-5 h-5" />
+                <span className="font-medium">Messages</span>
+              </Link>
+                <MessageSquare className="w-5 h-5" />
+                <span className="font-medium">Competitions</span>
+              </Link>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <div className="ml-4 flex items-baseline space-x-4">
+              <Link href="/posts/create" className="px-4 py-2 bg-white/20 border border-white/20 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-white/30 transition-all duration-300 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10">
+                Create Post
+              </Link>
+              <button onClick={() => { /* Logout logic */ }} className="px-4 py-2 bg-white/20 border border-white/20 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-white/30 transition-all duration-300 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10">
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
